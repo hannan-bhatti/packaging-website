@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Requests from '../../components/Requests.astro';
+---
+<Base title="Sample admin page | Foldline" description="How quote requests look to the factory owner. Every name and number here is made up.">
+  <div class="adm"><h1>Quote requests</h1><p class="lead"><span class="tag">Made-up data</span> This is what the factory owner sees after signing in. Change a status or search the list. Nothing you do here is saved.</p><Requests /></div>
+</Base>
+<script>
+  import { requestList } from '../../lib/admin.js';
+  const ago = (hours: number) => new Date(Date.now() - hours * 36e5).toISOString();
+  const row = (id: number, hrs: number, status: string, name: string, company: string, city: string, product: string, l: number, w: number, h: number, ply: number, quantity: number, colours: number, notes = '') => ({ id, sample: true, created_at: ago(hrs), status, name, company, phone: `0300 00000${String(id).padStart(2, '0')}`, city, product, length_mm: l, width_mm: w, height_mm: h, ply, quantity, colours, notes });
+  requestList(document.querySelector('.reqs')!, { save: async () => true, rows: [
+    row(1, 2, 'new', 'Sample buyer 1', 'Example Knitwear', 'Faisalabad', 'Slotted carton', 600, 400, 350, 5, 12000, 1, 'Polo shirts, 40 to a carton. Buyer wants shipping marks on two sides.'),
+    row(2, 7, 'new', 'Sample buyer 2', 'Example Fruit Exports', 'Sargodha', 'Fruit tray', 500, 300, 180, 5, 25000, 3, 'Kinnow, 10 kg trays, cold storage for three weeks.'),
+    row(3, 26, 'quoted', 'Sample buyer 3', 'Example Fans', 'Gujrat', 'Export box', 620, 620, 280, 7, 4000, 2),
+    row(4, 51, 'quoted', 'Sample buyer 4', '', 'Lahore', 'Mailer', 280, 200, 80, 3, 3000, 2, 'Online clothing shop. Logo inside the lid.'),
+    row(5, 98, 'won', 'Sample buyer 5', 'Example Pharma', 'Karachi', 'Dividers', 360, 240, 190, 3, 18000, 0, '24 syrup bottles in each box.'),
+    row(6, 170, 'closed', 'Sample buyer 6', 'Example Tiles', 'Karachi', 'Slotted carton', 610, 310, 60, 5, 9000, 1),
+  ] });
+</script>

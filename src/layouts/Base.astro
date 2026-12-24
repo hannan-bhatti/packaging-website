@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/host-grotesk';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SITE, NAV } from '../lib/site';
+interface Props { title: string; description: string; schema?: object[]; bare?: boolean; overlay?: boolean; }
+const { title, description, schema = [], bare = false, overlay = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const graph = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': new URL('/#org', Astro.site).href, name: SITE.name, url: Astro.site!.href, description: 'Concept website for a made-up corrugated carton factory in Pakistan, designed by Azentra.' },
+  { '@type': 'WebPage', name: title, description, url, inLanguage: 'en', about: { '@id': new URL('/#org', Astro.site).href } }, ...schema ] };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <!-- Concept site for a company that does not exist, so search engines are asked not to list it. Remove for a real client. -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#e3e6e5" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="Foldline" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} />
+  <meta property="og:image" content={new URL('/img/og.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {!bare && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
+  <slot name="head" />
+</head>
+<body class:list={{ overlay }}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/" aria-label="Foldline home"><Logo /></a>
+    {!bare && <>
+      <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        {NAV.map(([n, h]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{n}</a>)}
+        <a class="btn" href="/quote/" aria-current={path === '/quote/' ? 'page' : undefined}>Get a quote</a>
+      </nav></>}
+    <slot name="tools" />
+  </header>
+  <main id="main"><slot /></main>
+  {!bare && <footer class="foot">
+    <div class="foot-in">
+      <a class="logo" href="/" aria-label="Foldline home"><Logo /></a>
+      <nav aria-label="Footer">{NAV.map(([n, h]) => <a href={h}>{n}</a>)}<a href="/quote/">Get a quote</a><a href="/admin/sample/">Sample admin page</a></nav>
+      <p><a href={SITE.designer}>Concept site designed by Azentra</a>. Foldline is not a real company, and its factory figures are sample data.</p>
+    </div>
+  </footer>}
+  <script>
+    const b = document.querySelector<HTMLButtonElement>('.menu');
+    const set = (o: boolean) => { b?.setAttribute('aria-expanded', String(o)); if (b) b.textContent = o ? 'Close' : 'Menu'; document.body.classList.toggle('nav-open', o); };
+    b?.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && b?.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+    matchMedia('(min-width: 800px)').addEventListener('change', () => set(false));
+  </script>
+</body>
+</html>

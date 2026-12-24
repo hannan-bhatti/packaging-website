@@ -1,90 +1,29 @@
-# Foldline — Modern Packaging Company Website
+# Foldline
 
-A minimal, editorial, and interactive packaging company website featuring a scroll-driven 3D box folding hero animation, instant 3D interactive box builder, real-time pricing engine, product showcase, and sustainability section.
+Concept website for a corrugated carton factory, designed by Azentra. Foldline is not a real company, and its factory figures are sample data.
 
----
+**Built with** Astro (makes plain HTML pages), three.js (the 3D carton story on the home page) and Supabase (stores quote requests).
 
-## 🌟 Key Features
+| Job | Command |
+| :--- | :--- |
+| Work on it locally | `npm install`, then `npm run dev -- --port 4330` |
+| Make the finished site | `npm run build`, output goes to `dist/` |
+| Redraw the product pictures | `node scripts/render-stills.mjs` while the local site is running on port 4330 |
 
-### 1. Scroll-Through Hero Box Animation
-- **True 3D CSS Folding Dieline**: Built with vanilla CSS 3D transforms (`preserve-3d`, dynamic hinge rotations).
-- **Progressive Unfolding Story**:
-  - **Phase 1 (01 Design it)**: Starts as a flat die-cut cardboard sheet lying on the drafting table with dieline markings.
-  - **Phase 2 (02 Fold it)**: The 4 outer walls crease and fold upward 90 degrees.
-  - **Phase 3 (03 Close it)**: The top lid swings down and the tuck flap folds smoothly into the front lip.
-  - **Phase 4 (04 Ship it)**: The finished branded mailer box lifts off the floor with dynamic 3D lighting, cast shadows, and rotates into 3/4 hero perspective with a "Ready to ship ✓" indicator.
-- **Interactive Step Navigation**: Clicking any step in the story immediately scrolls to and demonstrates that folding phase.
+## Where things are
 
-### 2. Live 3D Box Customizer & Instant Quote Builder
-- **Real-Time Interactive 3D Box**: Fully draggable (rotates in 360 degrees on pointer drag) with smooth auto-rotation idle loop.
-- **Dynamic Proportions & Finish**:
-  - Length, Width, and Height sliders dynamically reshape the 3D preview model in real time (supports `cm` and `inches`).
-  - Swatch selections switch between **Kraft**, **White**, and **Black** paperboard materials.
-  - Print options (*No print*, *1-colour logo*, *Full outside*, *Inside & out*) update surface textures and foil logos.
-  - Surface finish toggles (*Matte*, *Gloss* with specular light sheen, *Soft-touch*).
-- **Dynamic Pricing Engine**:
-  - Mathematical pricing model calculating surface area, board thickness, quantity tiers (100 to 25,000 units), setup fees, and finishes.
-  - Animated rolling counters for unit price and total cost.
-  - Estimated delivery dates automatically calculated against business day schedules.
-  - "Request this quote" modal auto-populates all user-configured specifications.
+- Words and product details: `src/lib/data.ts`. WhatsApp number and links: `src/lib/site.ts`.
+- 3D story: `src/scene/line.js` (movement), `src/scene/kit.js` (materials and parts), `src/scene/mount.js` (scroll and labels).
+- Database rules: `supabase/001_foldline_enquiries.sql`. Visitors can add a request and nothing else.
+- `/admin/` shows real requests after sign-in. `/admin/sample/` is public and uses made-up ones.
 
-### 3. Minimal Studio Aesthetics & Clean Copy
-- Warm minimal palette: warm off-white canvas (`#F6F3EE`), kraft terracotta accents (`#C98F55`), deep forest green (`#2F5D45`), and editorial charcoal ink (`#141414`).
-- Editorial typography pairing: **Inter** for crisp functional UI + **Instrument Serif** italic for editorial brand emphasis.
-- Plain, friendly, transparent English copy written for modern founders and e-commerce brands.
+## Hosting
 
-### 4. Products & Interactive Quick Views
-- 6 core packaging product formats with custom studio photography generated with consistent art direction:
-  - Mailer Box
-  - Shipping Carton
-  - Folding Product Carton
-  - Rigid Luxury Gift Box
-  - Paper Shopping Bag
-  - Padded Paper Mailer
-- Interactive category filtering (All, Shipping, Retail, Gifting, Plastic-free).
-- Clickable modal quick view with feature breakdown and 1-click transition into the quote builder.
+- **Vercel**: pushing a branch makes a preview, pushing `main` updates the live site. `api/keep-awake.js` runs once a day so the free database does not go to sleep.
+- **Hostinger**: upload everything inside `dist/`. `.htaccess` is already in there. The daily job does not run there, so set up a cron job that calls the `foldline_ping` function.
 
-### 5. Sustainability Section & Social Proof
-- Dynamic animated number counters triggered on viewport entry (recycled fiber %, plastic-free options, void fill reduction, trees planted).
-- Fluid customer review carousel with touch/drag support, autoplay, and responsive pagination.
-- One-at-a-time animated FAQ accordion.
+## Before using this for a real client
 
----
+Remove the `noindex` line in `src/layouts/Base.astro`, the "not a real company" lines in the footer, quote page and `public/llms.txt`, and replace the sample figures, stock photos and the site address in `astro.config.mjs` and `public/robots.txt`.
 
-## 🚀 Quick Start / How to Run
-
-Because this site is built purely with standard modern HTML5, CSS3, and vanilla JavaScript:
-
-### Option 1: Direct in Browser
-Simply double-click or open `index.html` in any modern web browser (Chrome, Edge, Safari, Firefox).
-
-### Option 2: Local HTTP Server (Node.js)
-```bash
-npx serve "c:\Users\Public\Packaging Website"
-```
-Or with Python:
-```bash
-cd "c:\Users\Public\Packaging Website"
-python -m http.server 3000
-```
-Then navigate to `http://localhost:3000`.
-
----
-
-## 📁 File Structure
-```
-c:\Users\Public\Packaging Website\
-├── index.html          # Semantic HTML5 markup, accessible ARIA roles, modals
-├── styles.css          # Design system, 3D CSS transforms, responsive media queries
-├── script.js           # Scroll timeline, 3D box engine, quote calculator, modals, slider
-├── README.md           # Documentation
-└── assets/
-    └── images/         # Studio product photography
-        ├── mailer.jpg
-        ├── shipping.jpg
-        ├── carton.jpg
-        ├── rigid.jpg
-        ├── bag.jpg
-        ├── pouch.jpg
-        └── eco.jpg
-```
+Photos are from Unsplash, used under the Unsplash License: Bing Zhang, Lucy Francesca Yanamango Veliz, Kat von Wood, Lalit Kumar and Kenshi Kingami.

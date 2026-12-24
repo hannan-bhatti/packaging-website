@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { INDUSTRIES, PRODUCTS } from '../lib/data';
+const name = (id: string) => PRODUCTS.find((p) => p.id === id)!.name;
+const many = (id: string) => name(id).toLowerCase().replace(/x$/, 'xe').replace(/s$/, '') + 's';
+---
+<Base title="Industries | Cartons for textile, fruit, food and medicine" description="What goes wrong with cartons in textile, fruit, food, medicine, engineering and online retail, and the box style that fixes it.">
+  <header class="page-head"><h1>What you pack decides the box</h1><p class="lead">A shirt, a kinnow and a ceiling fan all break in different ways.</p></header>
+  {INDUSTRIES.map((d) => <article class:list={['row', d.photo && 'pic']} id={d.id}>
+    <div class="txt"><h2>{d.name}</h2><dl><div><dt>The trouble</dt><dd>{d.need}</dd></div><div><dt>What we make</dt><dd>{d.fit}</dd></div></dl>
+      <a class="link" href={`/quote/?product=${d.product}`}>Get a price for {many(d.product)}</a></div>
+    <img src={d.photo ? `/img/${d.photo}.webp` : `/img/${d.product}.webp`} alt={d.photo === 'textile' ? 'Fabric running through machines in a textile mill' : d.photo === 'fruit' ? 'Oranges piled in a wooden crate at a market' : `${name(d.product)} made from corrugated board`} width="1400" height="1050" loading="lazy" />
+  </article>)}
+  <p class="credit">Stock photos from Unsplash by Lalit Kumar and Kenshi Kingami.</p>
+  <QuoteBand title="Pack something else?" text="Tell us what it is, what it weighs and where it is going." />
+</Base>
+<style>
+  .row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); border-bottom: 1px dashed var(--line); } .txt { padding: clamp(44px, 6vw, 96px) var(--m); align-self: center; } .row h2 { font-size: clamp(34px, 4.2vw, 66px); }
+  .row img { width: 100%; height: 100%; object-fit: contain; padding: 24px; max-height: 620px; } .row.pic img { object-fit: cover; padding: 0; max-height: none; min-height: 460px; }
+  dl { margin: 30px 0 20px; display: grid; gap: 18px; } dd { font-size: 19px; max-width: 30em; } .link { display: inline-block; padding: 10px 0; }
+  .credit { padding: 28px var(--m); color: var(--soft); font-size: 16px; }
+  @media (max-width: 859px) { .row { grid-template-columns: 1fr; } .row img { max-height: 380px; order: -1; } .row.pic img { min-height: 0; height: 300px; } .txt { padding-block: 34px 44px; } }
+</style>

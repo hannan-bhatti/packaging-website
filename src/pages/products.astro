@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { PRODUCTS } from '../lib/data';
+const list = { '@type': 'ItemList', name: 'Foldline corrugated products', itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.name, description: p.long, category: 'Corrugated packaging', image: new URL(`/img/${p.id}.webp`, Astro.site).href } })) };
+---
+<Base title="Products | Foldline corrugated cartons, trays and dividers" description="Slotted cartons, 7 ply export boxes, fruit trays, die-cut mailers, bottle dividers, sheets and rolls. See the board, print and best use for each." schema={[list]}>
+  <header class="page-head"><h1>Pick a shape, we cut it to your size</h1><p class="lead">Six standard styles. None of them come in standard sizes, because your product doesn't either.</p></header>
+  {PRODUCTS.map((p, i) => <article class="item" id={p.id}>
+    <img src={`/img/${p.id}.webp`} alt={`${p.name} made from brown corrugated board`} width="1400" height="1050" loading={i ? 'lazy' : 'eager'} />
+    <div>
+      <h2>{p.name}</h2><p class="lead">{p.long}</p>
+      <dl>{p.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <a class="link" href={`/quote/?product=${p.id}`}>Get a price for this</a>
+    </div>
+  </article>)}
+  <QuoteBand title="Not sure which one?" text="Tell us what goes inside and what it weighs. We will suggest the style and the ply." />
+</Base>
+<style>
+  .item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--m); align-items: center; padding: clamp(40px, 5vw, 80px) var(--m); border-bottom: 1px dashed var(--line); }
+  .item:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .item:nth-of-type(even) img { order: 2; }
+  .item img { width: 100%; } .item h2 { margin-bottom: 18px; font-size: clamp(36px, 4.2vw, 66px); }
+  dl { margin: 28px 0 22px; } dl div { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 11px 0; border-top: 1px dashed var(--line); } dl div:last-child { border-bottom: 1px dashed var(--line); }
+  .link { display: inline-block; padding: 10px 0; }
+  @media (max-width: 859px) { .item, .item:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; } .item:nth-of-type(even) img { order: 0; } }
+</style>

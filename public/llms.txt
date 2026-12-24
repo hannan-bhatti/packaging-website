@@ -1,0 +1,9 @@
+# Foldline
+
+> A concept website for a corrugated carton factory in Pakistan, designed by Azentra (https://azentraconsulting.vercel.app). Foldline is not a real company. Its machine speeds and sizes are sample data.
+
+- [Home](https://packaging-website-tau.vercel.app/): how a carton is made, choosing 3, 5 or 7 ply, common questions
+- [Products](https://packaging-website-tau.vercel.app/products/): slotted cartons, export boxes, fruit trays, mailers, dividers, sheets and rolls
+- [Factory](https://packaging-website-tau.vercel.app/factory/): machines and quality checks (sample data)
+- [Industries](https://packaging-website-tau.vercel.app/industries/): textile, fruit, food, medicine, engineering, online shops
+- [Quote](https://packaging-website-tau.vercel.app/quote/): carton size calculator with a flat cutting plan

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+const MACHINES = [
+  ['Corrugator', 'Heats the paper, presses the wave and glues the layers', '1,800 mm wide, 150 metres a minute'],
+  ['Flexo printer slotter', 'Prints up to 4 colours, then cuts the slots and creases in the same pass', '180 sheets a minute'],
+  ['Rotary die cutter', 'Cuts mailers, trays and anything with a tab or a hole', '120 sheets a minute'],
+  ['Folder gluer', 'Folds the blank and glues the side joint', '200 cartons a minute'],
+  ['Compression tester', 'Presses a finished carton until it fails and records the load', 'Up to 1,000 kg'],
+];
+const CHECKS = [
+  ['Paper weight', 'A small piece from every roll goes on the scale. If the paper is lighter than ordered, the board will be weaker, so the roll goes back.'],
+  ['Damp', 'Wet board folds badly and crushes early. We measure moisture before the board leaves the corrugator.'],
+  ['Size', 'The first carton of each run is folded, measured and packed with your product if you have sent one.'],
+  ['Stacking', 'One carton from the run is pressed until it gives way. That number tells you how high you can safely stack.'],
+];
+---
+<Base title="Factory | How Foldline makes corrugated cartons" description="The machines, speeds and four checks behind every corrugated carton run, from paper roll to strapped bundle. Capacity figures are sample data.">
+  <header class="page-head"><h1>Paper in at one end, cartons out the other</h1><p class="lead">Board, print, cutting and gluing under one roof, so your order never waits for someone else's truck.</p></header>
+  <figure class="wide"><img src="/img/factory.webp" alt="Workers beside a large machine with a stack of board on a pallet" width="1800" height="900" fetchpriority="high" /></figure>
+  <section class="sec">
+    <div class="head"><h2>What is on the floor</h2><p class="lead"><span class="tag">Sample data</span> Foldline is a concept company, so these figures show how a real factory's numbers would look here.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Machines and speeds"><table>
+      <thead><tr><th scope="col">Machine</th><th scope="col">What it does</th><th scope="col">Size or speed</th></tr></thead>
+      <tbody>{MACHINES.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+  <section class="pair">
+    <img src="/img/rolls.webp" alt="Rolls of brown paper stacked in a store" width="1200" height="900" loading="lazy" />
+    <img src="/img/sheets.webp" alt="Tall stack of flat corrugated sheets in a warehouse" width="900" height="900" loading="lazy" />
+  </section>
+  <section class="sec">
+    <div class="head"><h2>Four checks before it leaves</h2></div>
+    <dl class="checks">{CHECKS.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+  <p class="credit">Stock photos from Unsplash by Bing Zhang, Lucy Francesca Yanamango Veliz and Kat von Wood. They show other factories.</p>
+  <QuoteBand title="Have a carton already?" text="Measure the inside, or send us one. We can match it or make it stronger." />
+</Base>
+<style>
+  .wide img { width: 100%; height: clamp(280px, 48vw, 760px); object-fit: cover; }
+  .scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; min-width: 620px; } th, td { text-align: left; vertical-align: top; padding: 20px 28px 20px 0; border-bottom: 1px dashed var(--line); font-weight: 400; } thead th { color: var(--soft); font-size: 16px; padding-block: 12px; border-bottom: 1px solid var(--ink); } tbody th { font-size: clamp(20px, 2vw, 30px); letter-spacing: -.02em; line-height: 1.2; width: 30%; } td:last-child { width: 28%; padding-right: 0; }
+  .pair { display: grid; grid-template-columns: 4fr 3fr; } .pair img { width: 100%; height: clamp(220px, 40vw, 640px); object-fit: cover; }
+  .checks { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); } .checks div { padding: 30px var(--m) 36px 0; border-bottom: 1px dashed var(--line); } .checks div:nth-child(even) { padding-left: var(--m); padding-right: 0; border-left: 1px dashed var(--line); } .checks dt { color: var(--ink); font-size: clamp(23px, 2vw, 30px); font-weight: 420; letter-spacing: -.02em; margin-bottom: 8px; } .checks dd { color: var(--soft); max-width: 32em; }
+  .credit { padding: 0 var(--m) 32px; color: var(--soft); font-size: 16px; }
+  @media (max-width: 699px) { .checks { grid-template-columns: 1fr; } .checks div, .checks div:nth-child(even) { padding: 24px 0; border-left: 0; } .pair { grid-template-columns: 1fr; } 
+    table { min-width: 0; } thead { position: absolute; clip-path: inset(50%); } tr { display: block; padding: 20px 0; border-bottom: 1px dashed var(--line); } tbody th, td, td:last-child { display: block; width: auto; border: 0; padding: 3px 0; } td:nth-child(2) { color: var(--soft); } }
+</style>

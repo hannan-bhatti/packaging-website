@@ -1,0 +1,33 @@
+---
+import { PLIES } from '../lib/data';
+// Each wave is one repeating line, drawn wide enough for any screen.
+const wave = (y: number, a: number, len: number, off: number) => { let d = `M${-len + off} ${y}`; for (let x = -len + off; x < 2000; x += len) d += `c${len * .18} 0 ${len * .32} ${-a * 2} ${len * .5} ${-a * 2}s${len * .32} ${a * 2} ${len * .5} ${a * 2}`; return d; };
+---
+<div class="ply" data-ply="5">
+  <div class="seg" role="radiogroup" aria-label="Number of plies">
+    {PLIES.map((p) => <label><input type="radio" name="plypick" value={p.n} checked={p.n === 5} /><span>{p.name}</span></label>)}
+  </div>
+  <div class="board" aria-hidden="true"><svg viewBox="0 0 1600 360" preserveAspectRatio="xMidYMid slice">
+    <g class="l1"><path class="wav" d={wave(174, 44, 120, 0)} transform="translate(0 50)" /><path class="lin" d="M-10 131.500H1610M-10 228.500H1610" /></g>
+    <g class="l2"><path class="wav" d={wave(174, 26, 74, 10)} transform="translate(0 118)" /><path class="lin" d="M-10 296.500H1610" /></g>
+    <g class="l3"><path class="wav" d={wave(174, 44, 120, 40)} transform="translate(0 -47)" /><path class="lin" d="M-10 34.500H1610" /></g>
+  </svg></div>
+  <dl class="facts" aria-live="polite">
+    <div><dt>Thickness</dt><dd data-f="thick">{PLIES[1].thick}</dd></div>
+    <div><dt>Weight inside</dt><dd data-f="load">{PLIES[1].load}</dd></div>
+    <div><dt>Used for</dt><dd data-f="use">{PLIES[1].use}</dd></div>
+  </dl>
+</div>
+<style>
+  .l2, .l3 { opacity: 0; }
+  .l2 { transform: translateY(60px); } .l3 { transform: translateY(-60px); }
+  [data-ply="5"] .l2, [data-ply="7"] .l2, [data-ply="7"] .l3 { opacity: 1; transform: none; }
+</style>
+<script>
+  import { PLIES } from '../lib/data';
+  document.querySelectorAll<HTMLElement>('.ply').forEach((el) => el.addEventListener('change', (e) => {
+    const p = PLIES.find((x) => String(x.n) === (e.target as HTMLInputElement).value); if (!p) return;
+    el.dataset.ply = String(p.n);
+    el.querySelectorAll<HTMLElement>('[data-f]').forEach((d) => (d.textContent = p[d.dataset.f as 'thick']));
+  }));
+</script>

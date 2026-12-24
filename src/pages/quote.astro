@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRODUCTS } from '../lib/data';
+import { planSvg } from '../lib/blank.js';
+const p = planSvg(400, 300, 300);
+---
+<Base title="Get a quote | Foldline corrugated cartons" description="Enter your carton size, ply and quantity, see the flat cutting plan drawn to scale, and send the request on WhatsApp.">
+  <header class="page-head"><h1>Your size, drawn as you type</h1></header>
+  <div class="q">
+    <form novalidate>
+      <fieldset><legend>The carton</legend>
+        <label class="f">Style<select name="product">{PRODUCTS.map((x) => <option value={x.name} data-id={x.id}>{x.name}</option>)}</select></label>
+        <div class="three">
+          <label class="f">Length, mm<input name="length_mm" type="number" inputmode="numeric" min="50" max="3000" value="400" required /></label>
+          <label class="f">Width, mm<input name="width_mm" type="number" inputmode="numeric" min="50" max="3000" value="300" required /></label>
+          <label class="f">Height, mm<input name="height_mm" type="number" inputmode="numeric" min="20" max="3000" value="300" required /></label>
+        </div>
+        <div class="two">
+          <div class="f" role="radiogroup" aria-labelledby="plyl"><span id="plyl">Board</span><div class="seg">{[3, 5, 7].map((n) => <label><input type="radio" name="ply" value={n} checked={n === 5} /><span>{n} ply</span></label>)}</div></div>
+          <label class="f">Print colours<select name="colours"><option value="0">Plain, no print</option><option value="1" selected>1 colour</option><option value="2">2 colours</option><option value="3">3 colours</option><option value="4">4 colours</option></select></label>
+        </div>
+        <label class="f">How many<input name="quantity" type="number" inputmode="numeric" min="1" max="10000000" placeholder="5000" required /></label>
+      </fieldset>
+      <fieldset><legend>You</legend>
+        <div class="two"><label class="f">Name<input name="name" autocomplete="name" minlength="2" maxlength="80" required /></label>
+        <label class="f">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="0300 1234567" required /></label></div>
+        <div class="two"><label class="f">Company, if any<input name="company" autocomplete="organization" maxlength="120" /></label>
+        <label class="f">Delivery city<input name="city" autocomplete="address-level2" maxlength="80" /></label></div>
+        <label class="f">Anything else, such as what goes inside and its weight<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      </fieldset>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+      <p class="note">Foldline is a concept site, so this goes to Azentra, the studio that designed it. We save what you type here and open WhatsApp with the details filled in.</p>
+      <div class="done" role="status" tabindex="-1" hidden><h2></h2><p></p><a class="btn" target="_blank" rel="noopener">Open WhatsApp</a></div>
+    </form>
+    <aside aria-label="Flat cutting plan">
+      <svg class="cutplan" viewBox={p.viewBox} role="img" aria-label="Flat cutting plan of your carton" set:html={p.body} />
+      <p class="key"><span><i></i>Cut</span><span><i class="d"></i>Fold</span></p>
+      <dl class="facts" aria-live="polite"><div><dt>Board per carton</dt><dd data-o="m2"></dd></div><div><dt>Empty weight</dt><dd data-o="kg"></dd></div><div><dt>Board for the order</dt><dd data-o="all"></dd></div></dl>
+      <p class="note" data-o="note"></p>
+    </aside>
+  </div>
+</Base>
+<style is:global>
+  .q { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: var(--m); padding: clamp(36px, 5vw, 72px) var(--m) var(--gap); align-items: start; }
+  .q aside { position: sticky; top: 104px; } .q fieldset { border: 0; padding: 0; margin: 0 0 40px; min-width: 0; display: grid; gap: 22px; } .q legend { font-size: clamp(23px, 2vw, 30px); letter-spacing: -.02em; font-weight: 420; padding: 0; margin-bottom: 18px; }
+  .f { display: grid; gap: 7px; align-content: start; font-size: 16px; color: var(--soft); min-width: 0; }
+  .f input:not([type=radio]), .f select, .f textarea { width: 100%; min-height: 50px; padding: 11px 13px; border: 1px solid var(--soft); border-radius: 0; background: var(--sheet); color: var(--ink); font: 400 18px/1.4 var(--f); appearance: none; transition: border-color .2s, background .2s; } .f textarea { resize: vertical; }
+  .f select { background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317201d' stroke-width='1.5'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center; padding-right: 40px; }
+  .f input:hover, .f select:hover, .f textarea:hover { border-color: var(--ink); } .f :is(input, select, textarea):focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); } .f ::placeholder { color: #6f7a75; }
+  .f input[aria-invalid=true] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); } .err { color: var(--bad); font-size: 16px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .f .seg { justify-self: stretch; color: var(--ink); background: var(--sheet); font-size: 17px; } .f .seg label { flex: 1; } .f .seg span { min-width: 0; padding: 0 8px; }
+  .trap { position: absolute; left: -9999px; } .note { color: var(--soft); font-size: 16px; margin-top: 18px; max-width: 36em; }
+  .done { margin-top: 30px; border: 1px solid var(--green); padding: 26px; background: var(--sheet); } .done h2 { font-size: 30px; } .done p { margin: 10px 0 20px; }
+  .cutplan { width: 100%; max-height: 62vh; } .cutplan .sheet { fill: var(--kraft); } .cutplan path:not(.sheet) { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .cutplan .dim { stroke-width: 1; } .cutplan text { font-family: var(--f); font-weight: 500; fill: var(--ink); }
+  .key { display: flex; gap: 26px; margin: 10px 0 26px; font-size: 16px; } .key span { display: flex; align-items: center; gap: 10px; } .key i { width: 34px; border-top: 2px solid var(--ink); } .key .d { border-top-style: dashed; }
+  @media (max-width: 899px) { .q { grid-template-columns: minmax(0, 1fr); } .q aside { position: static; order: -1; } .cutplan { max-height: 46vh; } .q .facts { display: none; } .q aside .note { display: none; } .key { margin-bottom: 0; } }
+  @media (max-width: 479px) { .two { grid-template-columns: 1fr; } .three { gap: 10px; } .f input:not([type=radio]) { padding-inline: 10px; } }
+</style>
+<script>
+  import { SITE } from '../lib/site';
+  import { planSvg, boardUse } from '../lib/blank.js';
+  import { message, num, waNumber } from '../lib/enquiry.js';
+  const form = document.querySelector<HTMLFormElement>('.q form')!, svg = document.querySelector('.cutplan')!, done = form.querySelector<HTMLElement>('.done')!, send = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement, val = (n: string) => el(n).value.trim(), out = (k: string, v: string) => (document.querySelector(`[data-o="${k}"]`)!.textContent = v);
+  const want = new URLSearchParams(location.search).get('product');
+  const pick = [...form.querySelectorAll<HTMLOptionElement>('[name=product] option')].find((o) => o.dataset.id === want); if (pick) pick.selected = true;
+
+  function plan() {
+    const [L, W, H] = ['length_mm', 'width_mm', 'height_mm'].map((n) => Number(el(n).value));
+    if (!(L >= 50 && L <= 3000 && W >= 50 && W <= 3000 && H >= 20 && H <= 3000)) return;
+    const p = planSvg(L, W, H); svg.setAttribute('viewBox', p.viewBox); svg.innerHTML = p.body;
+    const b = boardUse(L, W, H, Number(val('ply')) as 3), q = Number(val('quantity'));
+    out('m2', `${b.m2.toFixed(2)} m²`); out('kg', b.kg < 1 ? `${Math.round(b.kg * 1000 / 10) * 10} g` : `${b.kg.toFixed(1)} kg`); out('all', q > 0 ? `${num(Math.round(b.m2 * q))} m²` : 'Add a quantity');
+    out('note', `Rough figures for typical ${val('ply')} ply board, before waste.` + (val('product') === 'Slotted carton' || val('product') === 'Export box' ? '' : ' The drawing shows a slotted carton in your size. Other styles are cut differently.'));
+  }
+  form.addEventListener('input', plan); plan();
+
+  const rules: Record<string, (v: string) => string | false> = {
+    length_mm: (v) => !(+v >= 50 && +v <= 3000) && 'Use 50 to 3,000 mm', width_mm: (v) => !(+v >= 50 && +v <= 3000) && 'Use 50 to 3,000 mm', height_mm: (v) => !(+v >= 20 && +v <= 3000) && 'Use 20 to 3,000 mm',
+    quantity: (v) => !(+v >= 1 && +v <= 1e7) && 'How many cartons do you need?', name: (v) => v.length < 2 && 'Please add your name', phone: (v) => { const d = v.replace(/\D/g, '').length; return (d < 7 || d > 15 || v.length > 24) && 'Please check this number'; },
+  };
+  function check(n: string) {
+    const i = el(n), bad = rules[n](i.value.trim()), id = `e-${n}`; let m = document.getElementById(id);
+    if (bad) { if (!m) { m = document.createElement('span'); m.id = id; m.className = 'err'; i.after(m); } m.textContent = bad; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id); }
+    else { m?.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
+    return !bad;
+  }
+  Object.keys(rules).forEach((n) => { el(n).addEventListener('blur', () => el(n).value && check(n)); el(n).addEventListener('input', () => el(n).hasAttribute('aria-invalid') && check(n)); });
+
+  let last = '';
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const bad = Object.keys(rules).filter((n) => !check(n)); if (bad.length) { el(bad[0]).focus(); return; }
+    const e = { name: val('name'), company: val('company') || null, phone: val('phone'), city: val('city') || null, product: val('product'), length_mm: Math.round(+val('length_mm')), width_mm: Math.round(+val('width_mm')), height_mm: Math.round(+val('height_mm')), ply: +val('ply'), quantity: Math.round(+val('quantity')), colours: +val('colours'), notes: val('notes') || null };
+    const wa = `https://wa.me/${waNumber(SITE.whatsapp)}?text=${encodeURIComponent(message(e))}`;
+    if (el('website').value) return;
+    const w = window.open(wa, '_blank'); if (w) w.opener = null; // must open during the click, or browsers block it
+    const body = JSON.stringify(e); let saved = body === last;
+    send.disabled = true; send.textContent = 'Saving';
+    if (!saved) try {
+      const r = await fetch(`${SITE.supabaseUrl}/rest/v1/foldline_enquiries`, { method: 'POST', keepalive: true, headers: { apikey: SITE.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body, signal: AbortSignal.timeout(12000) });
+      saved = r.ok; if (saved) last = body;
+    } catch { /* shown to the visitor below */ }
+    send.disabled = false; send.textContent = 'Send on WhatsApp';
+    done.hidden = false; done.querySelector('h2')!.textContent = saved ? 'Request saved' : 'Not saved yet';
+    done.querySelector('p')!.textContent = saved ? 'WhatsApp should be open with your details filled in. Press send there and we will reply with a price.' : 'We could not save your request, but the WhatsApp message has everything in it. Please send it there.';
+    done.querySelector('a')!.href = wa; done.focus();
+  });
+</script>

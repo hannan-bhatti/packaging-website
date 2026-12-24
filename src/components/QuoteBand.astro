@@ -1,0 +1,6 @@
+---
+import { planSvg } from '../lib/blank.js';
+const { title = 'Send the size. Get the price.', text = 'Length, width, height and how many. That is enough for us to start.' } = Astro.props;
+const p = planSvg(400, 300, 300);
+---
+<section class="sec green"><div class="in"><h2>{title}</h2><p>{text}</p><a class="btn" href="/quote/">Get a quote</a></div><svg viewBox={p.viewBox} aria-hidden="true" set:html={p.body} /></section>
