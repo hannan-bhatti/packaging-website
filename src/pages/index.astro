@@ -7,13 +7,14 @@ const faq = { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Q
 ---
 <Base title="Foldline | Corrugated cartons made to your size" description="3, 5 and 7 ply corrugated cartons, cut to your size, printed and delivered flat. Follow one box from paper roll to loaded pallet." schema={[faq]} overlay>
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" href="/img/hero-wide.webp" media="(min-aspect-ratio: 95/100)" />
+    <link rel="preload" as="image" type="image/webp" href="/img/hero-wide.webp" media="(min-aspect-ratio: 145/100)" />
+    <link rel="preload" as="image" type="image/webp" href="/img/hero-square.webp" media="(min-aspect-ratio: 95/100) and (max-aspect-ratio: 145/100)" />
     <link rel="preload" as="image" type="image/webp" href="/img/hero-mid.webp" media="(min-aspect-ratio: 62/100) and (max-aspect-ratio: 95/100)" />
     <link rel="preload" as="image" type="image/webp" href="/img/hero-tall.webp" media="(max-aspect-ratio: 62/100)" />
   </Fragment>
   <section class="line" aria-label="How a carton is made">
     <div class="stick">
-      <picture><source srcset="/img/hero-tall.webp" media="(max-aspect-ratio: 62/100)" /><source srcset="/img/hero-mid.webp" media="(max-aspect-ratio: 95/100)" /><img class="poster" src="/img/hero-wide.webp" alt="A finished Foldline carton, 400 by 300 by 300 mm" width="1600" height="1000" fetchpriority="high" /></picture>
+      <picture><source srcset="/img/hero-tall.webp" media="(max-aspect-ratio: 62/100)" /><source srcset="/img/hero-mid.webp" media="(max-aspect-ratio: 95/100)" /><source srcset="/img/hero-square.webp" media="(max-aspect-ratio: 145/100)" /><img class="poster" src="/img/hero-wide.webp" alt="A finished Foldline carton, 400 by 300 by 300 mm" width="1600" height="1000" fetchpriority="high" /></picture>
       <canvas aria-hidden="true"></canvas>
       <svg class="dims" aria-hidden="true"></svg>
       <div class="say hero on" data-part>
@@ -62,7 +63,7 @@ const faq = { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Q
   .poster { object-fit: cover; } canvas { opacity: 0; } .ready canvas { opacity: 1; } .ready .poster { opacity: 0; }
   .dims { pointer-events: none; }
   .dims path { stroke: var(--ink); stroke-width: 1.25; fill: none; } .dims rect { fill: var(--bg); } .dims text { font: 500 16px var(--f); text-anchor: middle; fill: var(--ink); }
-  .say { max-width: 36rem; } .say h2 { font-size: clamp(38px, 4.7vw, 76px); } .say .lead { margin-top: 20px; max-width: 25em; } .hero h1 { max-width: 6.6em; font-size: clamp(46px, 6.9vw, 112px); } .hero .lead { max-width: 21em; } .hero .btn { margin-top: 30px; }
+  .say { max-width: 36rem; } .say h2 { font-size: clamp(38px, 4.7vw, 76px); } .say .lead { margin-top: 20px; max-width: 25em; } .hero h1 { max-width: 5.6em; font-size: clamp(46px, 6.9vw, 112px); } .hero .lead { max-width: 21em; } .hero .btn { margin-top: 30px; }
 
   /* Without the 3D: a normal page. Picture first, then the six steps in order. */
   .stick { display: grid; gap: 40px; padding: 130px var(--m) 60px; min-height: 100svh; align-content: center; }
@@ -84,11 +85,11 @@ const faq = { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Q
 
   @media (max-aspect-ratio: 95/100) {
     .js .live .story .say, .js .live .say { top: auto; bottom: 92px; right: var(--m); } .js .live .hero { translate: none; bottom: 44px; }
-    .hero h1 { font-size: clamp(38px, min(11.6vw, 7.4svh), 84px); } .say h2 { font-size: clamp(33px, 9vw, 64px); } .say .lead { margin-top: 13px; } .hero .btn { margin-top: 22px; }
+    .hero h1 { max-width: 6.6em; font-size: clamp(38px, min(11.6vw, 7.4svh), 84px); } .say h2 { font-size: clamp(33px, 9vw, 64px); } .say .lead { margin-top: 13px; } .hero .btn { margin-top: 22px; }
     .js .live .story h2 { font-size: clamp(30px, min(9vw, 6.4svh), 64px); } .js .live .story li .lead, .js .live .story li:is(:first-child, :last-child) .lead { max-width: 25em; }
     .js .live .steps { bottom: 8px; } .steps button { font-size: 16px; text-align: center; }
   }
-  @media (max-height: 560px) and (min-aspect-ratio: 95/100) { .say h2 { font-size: 32px; } .hero h1 { font-size: 40px; } .say .lead { font-size: 17px; max-width: 19em; margin-top: 10px; } .js .live .say, .js .live .story .say { top: 74px; } .js .live .story h2 { font-size: 30px; } .js .live .hero { top: 54%; } .hero .btn { margin-top: 14px; } }
+  @media (max-height: 560px) and (min-aspect-ratio: 95/100) { .say h2 { font-size: 32px; } .hero h1 { max-width: 6.6em; font-size: 40px; } .say .lead { font-size: 17px; max-width: 19em; margin-top: 10px; } .js .live .say, .js .live .story .say { top: 74px; } .js .live .story h2 { font-size: 30px; } .js .live .hero { top: 54%; } .hero .btn { margin-top: 14px; } }
 </style>
 <script>
   const root = document.querySelector<HTMLElement>('.line')!;

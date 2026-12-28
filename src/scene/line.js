@@ -164,7 +164,7 @@ export function createLine(cv, { small = false } = {}) {
 
   /* camera */
   const P = new THREE.Vector3(), Q = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3();
-  let W = 1, H = 1, tall = false, narrow = 1, shiftX = 0, shiftY = 0;
+  let W = 1, H = 1, tall = false, narrow = 1, shiftX = 0, shiftY = 0, fit = null;
   function camera(t) {
     const K = tall ? TALL : WIDE; let i = 0;
     while (i < K.length - 2 && t > K[i + 1][0]) i++;
@@ -173,6 +173,9 @@ export function createLine(cv, { small = false } = {}) {
     Q.lerpVectors(A.fromArray(K[i][2]), B.fromArray(K[i + 1][2]), k);
     cam.position.copy(P); cam.lookAt(Q);
     shiftX = -lerp(K[i][3], K[i + 1][3], k) * narrow; shiftY = -lerp(K[i][4], K[i + 1][4], k);
+    // The opening picture is fitted beside the headline, then eases into the normal framing.
+    const f = fit ? 1 - e(t, 0.3, 1) : 0;
+    cam.zoom = fit ? lerp(1, fit.zoom, f) : 1; if (fit) shiftX = lerp(shiftX, fit.shift, f);
     grid.at.value.set(Q.x, Q.z); grid.far.value = P.distanceTo(Q) * 0.95;
     return Q.x;
   }
@@ -236,15 +239,26 @@ export function createLine(cv, { small = false } = {}) {
     cam.setViewOffset(W, H, shiftX * W, shiftY * H, W, H);
     r.render(scene, cam);
   }
-  function resize(w, h) {
+  function resize(w, h, textRight = 0) {
     W = w; H = h; tall = w / h < 0.95;
     narrow = w / h < 1.3 ? 0.6 : 1;
     // Keep the width of the scene in view when the window is not very wide.
     cam.fov = tall ? 30 : Math.min(38, 26 * Math.max(1, 1.62 / (w / h)));
-    r.setSize(w, h, false); render(now);
+    r.setSize(w, h, false); fit = null;
+    if (!tall && textRight) fit = fitHero(textRight);
+    render(now);
   }
   const v = new THREE.Vector3();
   const project = (x, y, z) => { v.set(x, y, z).project(cam); return [((v.x + 1) / 2) * W, ((1 - v.y) / 2) * H]; };
+  // On side-by-side screens, shrink and move the carton until it and its measurements clear the headline.
+  function fitHero(textRight) {
+    pose(0); camera(0); cam.aspect = W / H; cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); hero.updateMatrixWorld();
+    const xs = dims(0).flatMap((d) => [d.a[0], d.b[0]]), a = Math.min(...xs) - W / 2, b = Math.max(...xs) - W / 2;
+    const gap = Math.max(16, W * 0.018), from = textRight + gap + 40, to = W - gap; // 40: half the upright label
+    const zoom = Math.min(1, Math.max(0.4, (to - from) / (b - a)));
+    const usual = -shiftX * W, move = Math.min(Math.max(usual, from - W / 2 - a * zoom), to - W / 2 - b * zoom);
+    return { zoom, shift: -move / W };
+  }
   // Measurements drawn over the picture: two ends, a label and how visible it is.
   function dims(t) {
     const out = [], h = (p) => hero.localToWorld(new THREE.Vector3(...p)).toArray();

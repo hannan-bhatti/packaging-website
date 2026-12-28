@@ -46,9 +46,13 @@ export async function mount(root) {
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
+  const textRight = () => {
+    const r = document.createRange();
+    return Math.max(...[...texts[0].children].flatMap((el) => { r.selectNodeContents(el); return [...r.getClientRects()].map((b) => b.right); })) - stick.getBoundingClientRect().left;
+  };
   const size = () => {
     const w = stick.clientWidth, h = stick.clientHeight; if (w === lastW && h === lastH) return;
-    lastW = w; lastH = h; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); line.resize(w, h); cur = -1; ask();
+    lastW = w; lastH = h; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); line.resize(w, h, textRight()); cur = -1; ask();
   };
   line.compile(); size(); tick();
   root.classList.add('ready');
