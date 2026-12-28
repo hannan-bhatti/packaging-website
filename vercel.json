@@ -3,6 +3,7 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [{ "source": "/(.*)", "has": [{ "type": "host", "value": "packaging-website-tau.vercel.app" }], "destination": "https://foldline-packaging.vercel.app/$1", "permanent": true }],
   "crons": [{ "path": "/api/keep-awake", "schedule": "0 3 * * *" }],
   "headers": [{ "source": "/(.*)", "headers": [
     { "key": "X-Content-Type-Options", "value": "nosniff" },

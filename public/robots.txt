@@ -2,4 +2,4 @@
 User-agent: *
 Disallow: /admin/
 
-Sitemap: https://packaging-website-tau.vercel.app/sitemap.xml
+Sitemap: https://foldline-packaging.vercel.app/sitemap.xml
